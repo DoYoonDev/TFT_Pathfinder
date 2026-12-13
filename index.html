@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="보유 기물부터 목표 덱까지, 게임 밖에서 전환 경로를 비교하는 개인용 Windows 연습 도구입니다."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>TFT Pathfinder · 덱 전환 연습실</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./demo.js" defer></script>
+  </head>
+  <body id="top">
+    <header>
+      <nav class="wrap">
+        <a class="logo" href="#top"
+          ><svg viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              d="M18 2 33 10.5V26L18 34 3 26V10.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path d="m26 9-5 12-12 6 6-13Z" fill="currentColor" />
+            <circle cx="18" cy="18" r="2.3" fill="#0a1221" /></svg
+          >TFT Pathfinder</a
+        >
+        <div><a href="#guide">사용 방법</a><a href="#data">데이터 안내</a></div>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="lead">
+          <div class="eyebrow"><i></i> WINDOWS · 개인용 연습 도구</div>
+          <h1>지금 가진 기물로<br /><span>어디까지 갈까?</span></h1>
+          <p>
+            목표 덱을 바꿔 가며 더 필요한 골드와 교체 중에 잃는 특성을
+            확인하세요. 게임이 끝난 뒤, 다른 선택도 연습해 볼 수 있습니다.
+          </p>
+          <a class="cta" href="#demo"
+            >전환 예시 비교하기 <span aria-hidden="true">↘</span></a
+          >
+          <small>세트 19 · 프리즘 투어 　/　 v0.8.0</small>
+        </div>
+        <article id="demo" aria-label="가상 덱 전환 예시">
+          <div class="bar"><b>덱 전환 연습실</b><span>가상 예시</span></div>
+          <div class="inner">
+            <div class="label">
+              출발 필드 <small>모두 1성 · 대기석 비어 있음</small>
+            </div>
+            <div class="lineup">
+              <figure><img src="./portraits/0.png" alt="" />애니</figure>
+              <figure><img src="./portraits/1.png" alt="" />엘리스</figure>
+              <figure><img src="./portraits/2.png" alt="" />럭스</figure>
+              <figure><img src="./portraits/3.png" alt="" />세트</figure>
+            </div>
+            <div class="route" aria-hidden="true">
+              <svg viewBox="0 0 320 36" preserveAspectRatio="none">
+                <path
+                  d="M40 0V10Q40 17 48 17H272Q280 17 280 10V0M120 0V17M200 0V17M160 17V36"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path d="m160 11 6 6-6 6-6-6Z" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="choices" role="group" aria-label="목표 덱 선택">
+              <button
+                aria-pressed="true"
+                aria-controls="example"
+                data-option="0"
+              >
+                A　Ionic Spark</button
+              ><button
+                aria-pressed="false"
+                aria-controls="example"
+                data-option="1"
+              >
+                B　HEARTSTEEL
+              </button>
+            </div>
+            <div id="example" aria-live="polite" aria-atomic="true">
+              <div class="lineup" id="goal">
+                <figure><img src="./portraits/0.png" alt="" />애니</figure>
+                <figure><img src="./portraits/1.png" alt="" />엘리스</figure>
+                <figure><img src="./portraits/2.png" alt="" />럭스</figure>
+                <figure class="new">
+                  <img src="./portraits/4.png" alt="" />브라이어
+                </figure>
+              </div>
+              <div class="metrics">
+                <div>유지 기물<b id="keep">3명</b></div>
+                <div>추가 구매가<b id="gold">3G</b></div>
+                <div>교체 기물<b id="swaps">1명</b></div>
+              </div>
+              <p id="detail">
+                세트 → 브라이어 · Ionic Spark는 3명에서 4명으로 늘고, 3명 구간을
+                유지합니다.
+              </p>
+            </div>
+            <small>기본 구매가 기준 · 판매 수익과 리롤 비용 제외</small>
+          </div>
+        </article>
+      </section>
+      <section id="guide">
+        <div class="eyebrow">HOW IT WORKS</div>
+        <h2>한 판을 다시 짜는 세 단계</h2>
+        <div class="steps">
+          <div>
+            <b>01</b>
+            <h3>기물과 장비 기록</h3>
+            <p>
+              필드와 대기석을 나누고 별 등급을 지정합니다. 장비는 기물에 끌어
+              놓거나 목록에서 선택합니다.
+            </p>
+          </div>
+          <div>
+            <b>02</b>
+            <h3>목표 덱 비교</h3>
+            <p>
+              직접 구성한 후보를 최대 세 개까지 비교합니다. 해금 조건과 장비를
+              옮겨야 할 기물을 살펴봅니다.
+            </p>
+          </div>
+          <div>
+            <b>03</b>
+            <h3>전환 과정 복기</h3>
+            <p>
+              목표를 고정하고 교체 순서별 특성 변화를 확인합니다. 일반·랭크
+              경기의 순위와 메모를 직접 남길 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="data">
+        <h2>데이터와 이용 안내</h2>
+        <details open>
+          <summary>어떤 정보를 사용하나요?</summary>
+          <p>
+            소개 페이지의 두 덱은 사용 방법을 보여 주는 연습 예시입니다. 실제
+            경기 통계나 메타 순위는 포함하지 않습니다. Windows 도구는
+            <a href="https://developer.riotgames.com/docs/tft"
+              >Riot Data Dragon</a
+            >
+            한국어 자료 16.24.1과
+            <a
+              href="https://teamfighttactics.leagueoflegends.com/ko-kr/news/media/tft-set-19-prismatic-tour-overview/"
+              >세트 19 공식 개요</a
+            >를 사용합니다. 계열 14종의 기본 구간을 비교하며 상징, 소나의 선택,
+            특수 효과는 제외합니다.
+          </p>
+        </details>
+        <details>
+          <summary>API 사용 목적과 개인정보</summary>
+          <p>
+            이 페이지에는 로그인, 추적 스크립트 또는 키 입력란이 없습니다. 예시
+            선택을 저장하지 않습니다. 공개 호스팅 시 제공업체가 접속 기록을
+            처리할 수 있습니다. Windows 프로그램의 목표와 복기 기록은 사용자의
+            기기에 저장되며 앱 내에서 삭제할 수 있습니다. 별도 개발 도구로 한국
+            서버 상태를 확인하며, 향후 허용된 종료 경기의 통계 분석을 계획하고
+            있습니다.
+          </p>
+        </details>
+        <details>
+          <summary>이용 범위와 주의사항</summary>
+          <p>
+            개인용 Windows 시제품의 사용 흐름을 소개합니다. 설치 파일은 공개하지
+            않습니다. 게임 외부 연습과 종료 후 복기 용도입니다. 실시간 게임
+            연동, 화면 인식과 자동 조작은 제공하지 않습니다. 패치와 게임 모드에
+            따라 실제 조건은 달라질 수 있습니다.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap">
+      <b>TFT Pathfinder</b>
+      <p>Riot Games의 공식 제품이 아닙니다.</p>
+      <p lang="en">
+        TFT Pathfinder isn't endorsed by Riot Games and doesn't reflect the
+        views or opinions of Riot Games or anyone officially involved in
+        producing or managing Riot Games properties. Riot Games, and all
+        associated properties are trademarks or registered trademarks of Riot
+        Games, Inc.
+      </p>
+    </footer>
+  </body>
+</html>
